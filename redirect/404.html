@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8"><title>עברנו כתובת</title>
+<meta http-equiv="refresh" content="3;url=https://homework.giamat13.com/">
+<script>
+(function () {
+  var d = {};
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k !== 'classroom_token') d[k] = localStorage.getItem(k); } } catch (e) {}
+  var p = location.pathname.replace(/^\/homework-easy-times\/?/, '');
+  var h = Object.keys(d).length ? '#migrate=' + encodeURIComponent(JSON.stringify(d)) : location.hash;
+  location.replace('https://homework.giamat13.com/' + p + location.search + h);
+})();
+</script>
+<p>האתר עבר ל-<a href="https://homework.giamat13.com/">homework.giamat13.com</a></p>

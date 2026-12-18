@@ -1,6 +1,7 @@
 // boot.js — אתחול משותף לכל המסכים. כל דף קורא ל-boot() ומקבל הקשר מוכן.
 
 import { initTheme } from './theme.js';
+import { initAnalytics } from './analytics.js';
 import { initAuth, getSession } from './auth.js';
 import { loadAll, onData, terms } from './state.js';
 import { loadGam, refreshStreak } from './gamification.js';
@@ -19,6 +20,18 @@ import { migrate, migrationMessage } from './migrate.js';
 
 let booted = null;
 
+// מעבר מ-giamat13.github.io: הדף הישן מעביר את כל ה-localStorage ב-#migrate=. מיובא פעם אחת ורק אם אין כאן נתונים.
+function importFromOldSite() {
+  const m = /^#migrate=(.*)$/.exec(location.hash);
+  if (!m) return;
+  try {
+    if (localStorage.length === 0) {
+      for (const [k, v] of Object.entries(JSON.parse(decodeURIComponent(m[1])))) if (typeof v === 'string') localStorage.setItem(k, v);
+    }
+  } catch { /* hash פגום — מתעלמים */ }
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
 /**
  * boot({ onChange, shortcuts }) -> { session, refresh }
  * onChange נקרא בכל פעם שהמודל משתנה ממקור חיצוני (סנכרון, טאב אחר).
@@ -27,7 +40,9 @@ export function boot({ onChange = () => {}, shortcuts = {} } = {}) {
   if (booted) return booted;
   booted = (async () => {
     installErrorReporting();
+    importFromOldSite();
     initTheme();
+    initAnalytics();
 
     // לפני initAuth: הפרופילים והסקופים נקבעים שם, וצריך שהתמונות של 1.0 כבר יהיו במקום.
     const migrated = migrate();

@@ -1,0 +1,6 @@
+{
+  "name": "homework-easy-times",
+  "compatibility_date": "2026-12-18",
+  "assets": { "directory": "./" },
+  "routes": [{ "pattern": "homework.giamat13.com", "custom_domain": true }]
+}

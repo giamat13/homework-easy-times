@@ -4,4 +4,4 @@ Thumbs.db
 node_modules/
 *.log
 
-.playwright-mcp/
+.playwright-mcp/.wrangler/
